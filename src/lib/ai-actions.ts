@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { analyzePdf } from "./analyze";
+import { analyzePdf, AnalysisError } from "./analyze";
 import { createClient } from "./supabase";
 
 export type AnalyzeState = { error?: string };
@@ -11,16 +11,17 @@ export async function analyzeDocument(id: string, _: AnalyzeState): Promise<Anal
   const supabase = await createClient();
   const { data: doc } = await supabase.from("documents").select("storage_path, clients(name)").eq("id", id).maybeSingle();
   if (!doc) return { error: "No se ha encontrado el documento." };
-  if (!process.env.ANTHROPIC_API_KEY) return { error: "La IA no está configurada: falta ANTHROPIC_API_KEY." };
+  if (!process.env.GROQ_API_KEY) return { error: "La IA no está configurada: falta GROQ_API_KEY." };
   const file = await supabase.storage.from("documents").download(doc.storage_path);
   if (file.error) return { error: "No se ha podido leer el archivo." };
   try {
     const client = doc.clients as unknown as { name: string };
-    const analysis = await analyzePdf(Buffer.from(await file.data.arrayBuffer()), client.name);
+    const analysis = await analyzePdf(new Uint8Array(await file.data.arrayBuffer()), client.name);
     const { error } = await supabase.from("documents").update({ analysis }).eq("id", id);
     if (error) throw error;
   } catch (error) {
     console.error("Error al analizar", error);
+    if (error instanceof AnalysisError) return { error: error.message };
     return { error: "No se ha podido analizar el documento. Inténtalo de nuevo o ábrelo y revísalo a mano." };
   }
   revalidatePath(`/documentos/${id}/analisis`);

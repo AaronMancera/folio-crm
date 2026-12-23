@@ -11,6 +11,10 @@ Clientes, expedientes y documentos en un solo sitio.
 - Lectura de PDF con IA: resumen, fechas y datos del cliente. No se guarda nada en plazos ni en la ficha sin que el abogado lo marque.
 - Panel de próximos plazos.
 
+## IA en la aplicación
+Groq (modelo gpt-oss-120b, plan gratuito). El texto del PDF se extrae en el servidor.
+Limitaciones: no lee PDF escaneados y en documentos largos solo analiza la primera parte.
+
 ## Organización
 - `src/app`: pantallas (Next.js App Router). `src/proxy.ts` protege las rutas.
 - `src/lib`: cliente de Supabase, acciones de servidor y utilidades.
@@ -34,7 +38,7 @@ Requiere Node 22.18 o posterior.
 
 ## Publicar en Vercel
 Importa el repositorio y define `NEXT_PUBLIC_SUPABASE_URL` y
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Para la IA, `ANTHROPIC_API_KEY`.
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Para la IA, `GROQ_API_KEY`.
 
 ## Uso de IA
 Claude: planificación, primera versión del código y pruebas de la base de datos.

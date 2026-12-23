@@ -26,7 +26,7 @@ export default async function AnalysisPage({ params }: { params: Promise<{ id: s
         <h1>{doc.name}</h1>
         <Link href={`/documentos/${id}`} prefetch={false} target="_blank" className="button secondary">Abrir documento</Link>
       </div>
-      <p className="meta">Al analizar, el documento se envía a la API de Claude. Revisa siempre el resultado: la IA puede equivocarse.</p>
+      <p className="meta">Al analizar, el documento se envía a un servicio externo de IA (Groq). Revisa siempre el resultado: la IA puede equivocarse.</p>
       <AnalyzeButton id={id} again={!!analysis} />
       {analysis && (
         <>
