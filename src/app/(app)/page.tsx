@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeadlineList } from "@/components/deadlines";
 import { DocumentList } from "@/components/documents";
 import { ClientList, MatterList, SearchBox } from "@/components/lists";
 import { searchPattern } from "@/lib/labels";
@@ -16,8 +17,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
     matters = matters.ilike("search_text", pattern);
     documents = documents.ilike("search_text", pattern);
   }
-  const [c, m, d] = await Promise.all([clients, matters, documents]);
-  if (c.error || m.error || d.error) throw new Error("No se han podido cargar los datos.");
+  const [c, m, d, p] = await Promise.all([
+    clients, matters, documents,
+    supabase.from("deadlines").select("*, clients(name)").eq("done", false).order("due_on").limit(10),
+  ]);
+  if (c.error || m.error || d.error || p.error) throw new Error("No se han podido cargar los datos.");
 
   return (
     <>
@@ -29,6 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         </div>
       </div>
       <SearchBox q={q} placeholder="Nombre, NIF, teléfono, referencia, autos o documento" />
+      {!q && <section className="card"><h2>Próximos plazos</h2><DeadlineList deadlines={p.data ?? []} /></section>}
       <section className="card"><h2>{q ? "Clientes" : "Últimos clientes"}</h2><ClientList clients={c.data} /></section>
       <section className="card"><h2>{q ? "Expedientes" : "Últimos expedientes"}</h2><MatterList matters={m.data} /></section>
       <section className="card"><h2>{q ? "Documentos" : "Últimos documentos"}</h2><DocumentList documents={d.data} /></section>

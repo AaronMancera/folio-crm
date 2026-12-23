@@ -35,3 +35,8 @@ button:disabled { opacity:.6; cursor:wait; }
 .upload p:empty { display:none; }
 .login { min-height:100vh; justify-content:center; max-width:25rem; }
 .login .card { display:flex; flex-direction:column; gap:.75rem; } .login p { margin:0; }
+.badge.vencido { background:#f9dedb; color:var(--danger); }
+.check { flex-direction:row; align-items:center; gap:.5rem; }
+.check input { width:auto; }
+fieldset { border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; gap:.5rem; }
+fieldset p { margin:0; }

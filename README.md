@@ -8,6 +8,8 @@ Clientes, expedientes y documentos en un solo sitio.
 - Expedientes vinculados a cada cliente, con estado y área.
 - Documentos (hasta 20 MB) guardados en su cliente o expediente; abrir y borrar.
 - Buscador global, sin distinguir tildes ni mayúsculas.
+- Lectura de PDF con IA: resumen, fechas y datos del cliente. No se guarda nada en plazos ni en la ficha sin que el abogado lo marque.
+- Panel de próximos plazos.
 
 ## Organización
 - `src/app`: pantallas (Next.js App Router). `src/proxy.ts` protege las rutas.
@@ -25,19 +27,19 @@ Clientes, expedientes y documentos en un solo sitio.
 Requiere Node 22.18 o posterior.
 
 1. Crea un proyecto en [Supabase](https://supabase.com), en una región de la UE.
-2. En **SQL Editor**, ejecuta `supabase/migrations/0001_init.sql`.
+2. En **SQL Editor**, ejecuta en orden los archivos de `supabase/migrations`.
 3. En **Authentication**, desactiva el registro de usuarios nuevos.
 4. Copia `.env.example` a `.env.local` y rellénalo.
 5. `npm install`, `npm run seed` y `npm run dev`.
 
 ## Publicar en Vercel
 Importa el repositorio y define `NEXT_PUBLIC_SUPABASE_URL` y
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Para la IA, `ANTHROPIC_API_KEY`.
 
 ## Uso de IA
 Claude: planificación, primera versión del código y pruebas de la base de datos.
 _(Actualizar al final con lo que se haya hecho.)_
 
 ## Pendiente
-- Lectura de documentos con IA, plazos y tareas, asistente por expediente.
+- Tareas, cálculo de plazos procesales y asistente por expediente.
 - Varios usuarios compartiendo un mismo despacho, con roles.

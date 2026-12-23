@@ -1,16 +1,16 @@
 "use client";
- 
+
 import Link from "next/link";
 import { useActionState, type ComponentProps } from "react";
 import { saveClient, saveMatter, signIn, type FormState } from "@/lib/actions";
 import { AREAS, STATUSES } from "@/lib/labels";
 import type { Client, Matter } from "@/lib/types";
- 
+
 function useForm(action: (s: FormState, f: FormData) => Promise<FormState>) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(action, {});
   return { state, formAction, pending, value: (key: string, initial?: string | null) => state.values?.[key] ?? initial ?? "" };
 }
- 
+
 function Footer({ error, pending, cancel }: { error?: string; pending: boolean; cancel: string }) {
   return (
     <div className="full">
@@ -22,7 +22,7 @@ function Footer({ error, pending, cancel }: { error?: string; pending: boolean; 
     </div>
   );
 }
- 
+
 export function LoginForm() {
   const { state, formAction, pending, value } = useForm(signIn);
   return (
@@ -34,7 +34,7 @@ export function LoginForm() {
     </form>
   );
 }
- 
+
 export function ClientForm({ client }: { client?: Client }) {
   const { state, formAction, pending, value } = useForm(saveClient.bind(null, client?.id ?? null));
   const field = (name: keyof Client) => ({ name, defaultValue: value(name, client?.[name]) });
@@ -50,13 +50,13 @@ export function ClientForm({ client }: { client?: Client }) {
     </form>
   );
 }
- 
+
 // La key va aparte (React no admite recibirla dentro de {...props}).
 // Sirve para que el <select> conserve la opción elegida si el guardado da error.
 function Select(props: ComponentProps<"select">) {
   return <select key={String(props.defaultValue)} {...props} />;
 }
- 
+
 export function MatterForm({ matter, clients, clientId }: {
   matter?: Matter; clients: { id: string; name: string }[]; clientId?: string;
 }) {

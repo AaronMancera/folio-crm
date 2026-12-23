@@ -67,6 +67,7 @@ export function DocumentList({ documents }: { documents: Doc[] }) {
         <li key={d.id}>
           <Link href={`/documentos/${d.id}`} prefetch={false} target="_blank">{d.name}</Link>
           <span className="meta">{formatSize(d.size_bytes)} · {formatDate(d.created_at)}</span>
+          {/\.pdf$/i.test(d.name) && <Link href={`/documentos/${d.id}/analisis`} prefetch={false}>Analizar con IA</Link>}
           <button className="link danger" disabled={pending}
             onClick={() => confirm(`¿Borrar «${d.name}»? No se puede deshacer.`) && startTransition(() => deleteDocument(d.id))}>
             Borrar

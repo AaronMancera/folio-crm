@@ -12,4 +12,14 @@ export type Matter = {
 export type Doc = {
   id: string; client_id: string; matter_id: string | null; name: string;
   storage_path: string; size_bytes: number; created_at: string;
+  analysis?: Analysis | null;
+};
+export type Analysis = {
+  document_type: string; summary: string;
+  dates: { title: string; date: string; quote: string }[];
+  client: { tax_id: string; email: string; phone: string; address: string };
+};
+export type Deadline = {
+  id: string; client_id: string; matter_id: string | null; title: string; due_on: string;
+  clients?: { name: string } | null;
 };
