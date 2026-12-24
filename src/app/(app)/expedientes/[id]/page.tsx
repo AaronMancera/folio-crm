@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PortalNote } from "@/components/portal";
 import { Assistant } from "@/components/assistant";
 import { AddDeadline } from "@/components/deadline-forms";
 import { DeadlineList } from "@/components/deadlines";
@@ -35,6 +36,7 @@ export default async function MatterPage({ params }: { params: Promise<{ id: str
         <div><dt>N.º de autos</dt><dd>{matter.case_number ?? "—"}</dd></div>
         {matter.description && <div className="full"><dt>Descripción</dt><dd>{matter.description}</dd></div>}
       </dl>
+      <PortalNote matterId={id} note={matter.portal_note} />
       <Assistant matterId={id} />
       <section className="card">
         <h2>Plazos</h2>

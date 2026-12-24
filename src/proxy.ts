@@ -3,6 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 
 /** Refresca la sesión y manda al login a quien no la tenga. */
 export async function proxy(request: NextRequest) {
+  // El portal del cliente no usa sesión: se protege con su enlace privado.
+  if (request.nextUrl.pathname.startsWith("/portal/")) return NextResponse.next();
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

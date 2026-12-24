@@ -57,7 +57,7 @@ type Case = {
 const cases: Case[] = [
   {
     client: { name: "Lucía Ejemplo Martín", tax_id: "00000001R", email: "lucia@example.com", phone: "600 000 001", address: "Calle Inventada 1, Sevilla" },
-    matter: { reference: "2026/001", title: "Reclamación de cantidad", area: "civil", court: "Juzgado de Primera Instancia n.º 99 de Sevilla", case_number: "1234/2026", description: "Reclamación de 4.800 € por una factura de reforma impagada." },
+    matter: { reference: "2026/001", title: "Reclamación de cantidad", area: "civil", court: "Juzgado de Primera Instancia n.º 99 de Sevilla", case_number: "1234/2026", description: "Reclamación de 4.800 € por una factura de reforma impagada.", portal_note: "Hemos presentado la demanda. La audiencia previa está señalada para marzo; no necesita hacer nada todavía." },
     documents: [
       { file: "Factura reforma.pdf", lines: ["Factura n.º F-2026-118", "Fecha de emisión: 3 de septiembre de 2026", "Cliente: Lucía Ejemplo Martín", "Concepto: reforma de cocina y baño", "Importe total: 4.800,00 EUR", "Fecha de vencimiento: 3 de octubre de 2026"] },
       { file: "Requerimiento de pago.pdf", lines: ["Sevilla, 2 de noviembre de 2026", "A la atención de Construcciones Supuestas, S.L.", "Se requiere el pago de 4.800,00 EUR en el plazo de diez días.", "En caso contrario se iniciarán acciones judiciales."] },
@@ -107,7 +107,7 @@ for (const item of cases) {
     const bytes = await pdf(doc.file.replace(".pdf", ""), doc.lines);
     const path = `${owner_id}/${client.id}/${crypto.randomUUID()}.pdf`;
     check(await db.storage.from("documents").upload(path, bytes, { contentType: "application/pdf" }));
-    check(await db.from("documents").insert({ ...links, name: doc.file, storage_path: path, size_bytes: bytes.length }).select("id"));
+    check(await db.from("documents").insert({ ...links, name: doc.file, shared: doc.file === "Factura reforma.pdf", storage_path: path, size_bytes: bytes.length }).select("id"));
   }
   if (item.deadlines.length)
     check(await db.from("deadlines").insert(item.deadlines.map((d) => ({ done: false, ...d, ...links }))).select("id"));

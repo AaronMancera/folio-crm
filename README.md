@@ -11,6 +11,7 @@ Folio reúne clientes, expedientes, documentos y plazos, y usa IA para leerlos.
 - **Plazos**: a mano o desde un documento, con aviso de vencidos.
 - **Lectura de PDF con IA**: resumen, fechas y datos del cliente.
 - **Asistente por expediente**: responde citando los documentos.
+- **Portal del cliente**: enlace privado con el estado de sus asuntos y los documentos compartidos.
 
 ## Por qué estas funciones
 Elegí pocas y completas, pensando en la llamada de un cliente: encontrarlo, ver sus papeles y saber qué vence.
@@ -30,7 +31,10 @@ Elegí pocas y completas, pensando en la llamada de un cliente: encontrarlo, ver
 - Row Level Security en todas las tablas: cada usuario solo accede a lo suyo.
 - Claves foráneas compuestas para que no se puedan mezclar datos de usuarios distintos.
 - Bucket privado y enlaces de descarga que caducan en 60 segundos.
-- La clave de la IA solo está en el servidor. La clave secreta de Supabase solo se usa en local.
+- La clave de la IA solo está en el servidor. La clave secreta de Supabase solo se usa en el servidor
+  (portal) y en el script de datos.
+- Portal: enlace aleatorio de 256 bits, del que solo se guarda la huella; caduca en 30 días y se puede anular.
+  Nada se comparte por defecto. Quien tenga el enlace puede entrar: con datos reales añadiría un segundo factor.
 - El texto de los documentos se trata como contenido no fiable y la IA no puede ejecutar acciones.
 
 ## IA
@@ -54,5 +58,5 @@ Requiere Node 22.18 o posterior.
 3. Copia `.env.example` a `.env.local` y rellénalo.
 4. `npm install`, `npm run seed` y `npm run dev`.
 
-En Vercel define `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `GROQ_API_KEY`.
+En Vercel define `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` y `GROQ_API_KEY`.
 `vercel.json` hace una consulta diaria para reducir el riesgo de que Supabase pause el proyecto gratuito.

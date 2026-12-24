@@ -4,6 +4,7 @@ import { createBrowserClient } from "@supabase/ssr";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { setShared } from "@/lib/portal-actions";
 import { deleteDocument } from "@/lib/actions";
 import { formatDate, formatSize } from "@/lib/labels";
 import type { Doc } from "@/lib/types";
@@ -68,6 +69,12 @@ export function DocumentList({ documents }: { documents: Doc[] }) {
           <Link href={`/documentos/${d.id}`} prefetch={false} target="_blank">{d.name}</Link>
           <span className="meta">{formatSize(d.size_bytes)} · {formatDate(d.created_at)}</span>
           {/\.pdf$/i.test(d.name) && <Link href={`/documentos/${d.id}/analisis`} prefetch={false}>Analizar con IA</Link>}
+          <button className="link" disabled={pending}
+            onClick={() => (d.shared || confirm(`El cliente podrá ver «${d.name}» en su portal. ¿Compartir?`)) &&
+              startTransition(() => setShared(d.id, !d.shared))}>
+            {d.shared ? "Dejar de compartir" : "Compartir con el cliente"}
+          </button>
+          {d.shared && <span className="badge">En el portal</span>}
           <button className="link danger" disabled={pending}
             onClick={() => confirm(`¿Borrar «${d.name}»? No se puede deshacer.`) && startTransition(() => deleteDocument(d.id))}>
             Borrar
