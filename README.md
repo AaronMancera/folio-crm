@@ -13,6 +13,17 @@ Folio reúne clientes, expedientes, documentos y plazos, y usa IA para leerlos.
 - **Asistente por expediente**: responde citando los documentos.
 - **Portal del cliente**: enlace privado con el estado de sus asuntos y los documentos compartidos.
 
+## Cómo probarlo (3 minutos)
+Entra con el usuario y la contraseña de prueba enviados por correo. Todos los datos son ficticios.
+
+1. En **Buscar**, escribe `lucia` (sin tilde) y abre su ficha.
+2. Entra en el expediente y pregunta: *¿Qué importes aparecen en los documentos?*
+3. En un documento, pulsa **Analizar con IA**, marca una fecha y guarda.
+4. Revisa la fecha en **Plazos**.
+5. En la ficha del cliente, **Crear enlace** y ábrelo en una ventana privada.
+
+La IA usa un plan gratuito: si avisa de que se ha alcanzado el límite, espera un minuto.
+
 ## Por qué estas funciones
 Elegí pocas y completas, pensando en la llamada de un cliente: encontrarlo, ver sus papeles y saber qué vence.
 
@@ -22,8 +33,8 @@ Elegí pocas y completas, pensando en la llamada de un cliente: encontrarlo, ver
 
 ## Cómo está organizado
 - Next.js (App Router) y TypeScript en Vercel; Supabase para base de datos, acceso y archivos.
-- `src/app`: pantallas. `src/proxy.ts`: protege las rutas.
-- `src/lib`: acciones de servidor, Supabase e IA (`groq.ts`, `analyze.ts`, `assistant.ts`).
+- `src/app`: pantallas; `src/app/portal` es la zona del cliente. `src/proxy.ts`: protege las rutas.
+- `src/lib`: acciones de servidor, Supabase e IA (`groq.ts`, `analyze.ts`, `assistant.ts`, `portal.ts`).
 - `src/components`: formularios y listas.
 - `supabase/migrations`: tablas, seguridad y almacenamiento. `supabase/tests`: pruebas de aislamiento.
 
@@ -42,6 +53,12 @@ Elegí pocas y completas, pensando en la llamada de un cliente: encontrarlo, ver
   con datos reales habría que firmar un encargo de tratamiento y valorar la anonimización.
 - **Para desarrollar:** Claude, para planificar, generar el código, probarlo y resolver dudas de despliegue.
   Yo configuré Supabase, Groq y Vercel, probé cada función y decidí el alcance.
+
+## Límites conocidos
+- La IA no lee PDF escaneados; en documentos largos, el análisis solo usa el principio.
+- El asistente lee como máximo ocho PDF por expediente y cada pregunta es independiente.
+- Una cita comprobada demuestra que la frase existe, no que la respuesta sea correcta.
+- Las pruebas automáticas cubren el aislamiento en la base de datos, no las pantallas.
 
 ## Qué mejoraría con más tiempo
 - OCR para documentos escaneados.
