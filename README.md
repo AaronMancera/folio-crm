@@ -1,49 +1,58 @@
 # Folio · CRM para despachos de abogados
 
-Clientes, expedientes y documentos en un solo sitio.
+Un despacho pequeño no encuentra a la primera la documentación de un cliente ni sabe en qué punto está su asunto.
+Folio reúne clientes, expedientes, documentos y plazos, y usa IA para leerlos.
 
-## Qué hace
-- Acceso con correo y contraseña.
-- Clientes: crear, editar y buscar.
-- Expedientes vinculados a cada cliente, con estado y área.
-- Documentos (hasta 20 MB) guardados en su cliente o expediente; abrir y borrar.
-- Buscador global, sin distinguir tildes ni mayúsculas.
-- Lectura de PDF con IA: resumen, fechas y datos del cliente. No se guarda nada en plazos ni en la ficha sin que el abogado lo marque.
-- Plazos: a mano o desde un documento, en cada expediente y cliente, con aviso de vencidos.
+## Qué he construido
+- **Acceso** con correo y contraseña.
+- **Clientes y expedientes**: crear, editar y buscar.
+- **Documentos** (hasta 20 MB) en su cliente o expediente: subir, abrir y borrar.
+- **Buscador global**, sin distinguir tildes ni mayúsculas.
+- **Plazos**: a mano o desde un documento, con aviso de vencidos.
+- **Lectura de PDF con IA**: resumen, fechas y datos del cliente.
+- **Asistente por expediente**: responde citando los documentos.
 
-## IA en la aplicación
-Groq (modelo gpt-oss-120b, plan gratuito). El texto del PDF se extrae en el servidor.
-Limitaciones: no lee PDF escaneados y en documentos largos solo analiza la primera parte.
+## Por qué estas funciones
+Elegí pocas y completas, pensando en la llamada de un cliente: encontrarlo, ver sus papeles y saber qué vence.
 
-## Organización
-- `src/app`: pantallas (Next.js App Router). `src/proxy.ts` protege las rutas.
-- `src/lib`: cliente de Supabase, acciones de servidor y utilidades.
-- `src/components`: formularios, listas y documentos.
-- `supabase/migrations`: tablas, seguridad por filas y almacenamiento.
-- `supabase/tests`: comprueba que un usuario no accede a datos de otro.
+- La IA **propone y el abogado decide**: no se guarda ninguna fecha ni dato sin marcarlo.
+- **No calcula plazos procesales**: un cálculo erróneo sería peor que no tenerlo.
+- Cada cita del asistente **se comprueba** contra el texto real del documento.
+
+## Cómo está organizado
+- Next.js (App Router) y TypeScript en Vercel; Supabase para base de datos, acceso y archivos.
+- `src/app`: pantallas. `src/proxy.ts`: protege las rutas.
+- `src/lib`: acciones de servidor, Supabase e IA (`groq.ts`, `analyze.ts`, `assistant.ts`).
+- `src/components`: formularios y listas.
+- `supabase/migrations`: tablas, seguridad y almacenamiento. `supabase/tests`: pruebas de aislamiento.
 
 ## Seguridad
-- Row Level Security en todas las tablas: cada usuario solo ve lo suyo.
-- Bucket privado; los documentos se abren con enlaces que caducan en 60 segundos.
-- La clave secreta solo se usa en el equipo local para cargar datos de prueba.
+- Row Level Security en todas las tablas: cada usuario solo accede a lo suyo.
+- Claves foráneas compuestas para que no se puedan mezclar datos de usuarios distintos.
+- Bucket privado y enlaces de descarga que caducan en 60 segundos.
+- La clave de la IA solo está en el servidor. La clave secreta de Supabase solo se usa en local.
+- El texto de los documentos se trata como contenido no fiable y la IA no puede ejecutar acciones.
+
+## IA
+- **En la aplicación:** Groq (`openai/gpt-oss-120b`, plan gratuito). Al usarlo, el texto del PDF sale a un servicio externo;
+  con datos reales habría que firmar un encargo de tratamiento y valorar la anonimización.
+- **Para desarrollar:** Claude, para planificar, generar el código, probarlo y resolver dudas de despliegue.
+  Yo configuré Supabase, Groq y Vercel, probé cada función y decidí el alcance.
+
+## Qué mejoraría con más tiempo
+- OCR para documentos escaneados.
+- Búsqueda dentro del contenido de los documentos (ahora solo por nombre).
+- Varios abogados en un mismo despacho, con roles.
+- Borrado de clientes y expedientes con papelera.
+- Asistente con memoria de la conversación y avisos de plazos por correo.
 
 ## Puesta en marcha
 Requiere Node 22.18 o posterior.
 
-1. Crea un proyecto en [Supabase](https://supabase.com), en una región de la UE.
+1. Crea un proyecto en Supabase (región UE) y desactiva el registro de usuarios nuevos.
 2. En **SQL Editor**, ejecuta en orden los archivos de `supabase/migrations`.
-3. En **Authentication**, desactiva el registro de usuarios nuevos.
-4. Copia `.env.example` a `.env.local` y rellénalo.
-5. `npm install`, `npm run seed` y `npm run dev`.
+3. Copia `.env.example` a `.env.local` y rellénalo.
+4. `npm install`, `npm run seed` y `npm run dev`.
 
-## Publicar en Vercel
-Importa el repositorio y define `NEXT_PUBLIC_SUPABASE_URL` y
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Para la IA, `GROQ_API_KEY`.
-
-## Uso de IA
-Claude: planificación, primera versión del código y pruebas de la base de datos.
-_(Actualizar al final con lo que se haya hecho.)_
-
-## Pendiente
-- Tareas, cálculo de plazos procesales y asistente por expediente.
-- Varios usuarios compartiendo un mismo despacho, con roles.
+En Vercel define `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `GROQ_API_KEY`.
+`vercel.json` hace una consulta diaria para reducir el riesgo de que Supabase pause el proyecto gratuito.

@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { analyzePdf, AnalysisError } from "./analyze";
+import { analyzePdf } from "./analyze";
+import { AIError } from "./groq";
 import { createClient } from "./supabase";
 
 export type AnalyzeState = { error?: string };
@@ -21,7 +22,7 @@ export async function analyzeDocument(id: string, _: AnalyzeState): Promise<Anal
     if (error) throw error;
   } catch (error) {
     console.error("Error al analizar", error);
-    if (error instanceof AnalysisError) return { error: error.message };
+    if (error instanceof AIError) return { error: error.message };
     return { error: "No se ha podido analizar el documento. Inténtalo de nuevo o ábrelo y revísalo a mano." };
   }
   revalidatePath(`/documentos/${id}/analisis`);

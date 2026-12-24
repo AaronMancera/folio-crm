@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Assistant } from "@/components/assistant";
 import { AddDeadline } from "@/components/deadline-forms";
 import { DeadlineList } from "@/components/deadlines";
 import { DocumentList, Upload } from "@/components/documents";
 import { AREAS, STATUSES, formatDate } from "@/lib/labels";
 import { createClient } from "@/lib/supabase";
 import type { Matter } from "@/lib/types";
+
+export const maxDuration = 60;
 
 export default async function MatterPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -32,6 +35,7 @@ export default async function MatterPage({ params }: { params: Promise<{ id: str
         <div><dt>N.º de autos</dt><dd>{matter.case_number ?? "—"}</dd></div>
         {matter.description && <div className="full"><dt>Descripción</dt><dd>{matter.description}</dd></div>}
       </dl>
+      <Assistant matterId={id} />
       <section className="card">
         <h2>Plazos</h2>
         <DeadlineList deadlines={deadlines.data} />

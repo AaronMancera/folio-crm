@@ -24,6 +24,7 @@ button.link.danger { color:var(--danger); }
 button:disabled { opacity:.6; cursor:wait; }
 :focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
 .search { flex-wrap:nowrap; }
+.search button { white-space:nowrap; }
 .list { list-style:none; margin:0; padding:0; }
 .list li { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem 1rem; padding:.7rem 0; border-top:1px solid var(--line); }
 .list li > a { font-weight:600; flex:1 1 14rem; overflow-wrap:anywhere; }
@@ -40,3 +41,4 @@ button:disabled { opacity:.6; cursor:wait; }
 .check input { width:auto; }
 fieldset { border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; gap:.5rem; }
 fieldset p { margin:0; }
+.answer { white-space:pre-wrap; }
