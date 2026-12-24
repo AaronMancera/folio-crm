@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddDeadline } from "@/components/deadline-forms";
+import { DeadlineList } from "@/components/deadlines";
 import { DocumentList, Upload } from "@/components/documents";
 import { MatterList } from "@/components/lists";
 import { createClient } from "@/lib/supabase";
@@ -14,6 +16,8 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   ]);
   if (!client) notFound();
   if (matters.error || documents.error) throw new Error("No se han podido cargar los datos.");
+  const deadlines = await supabase.from("deadlines").select("*").eq("client_id", id).order("done").order("due_on");
+  if (deadlines.error) throw new Error(deadlines.error.message);
   return (
     <>
       <div className="title"><h1>{client.name}</h1><Link href={`/clientes/${id}/editar`} className="button secondary">Editar</Link></div>
@@ -27,6 +31,11 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
       <section className="card">
         <div className="title"><h2>Expedientes</h2><Link href={`/expedientes/nuevo?cliente=${id}`} className="button">Nuevo expediente</Link></div>
         <MatterList matters={matters.data} />
+      </section>
+      <section className="card">
+        <h2>Plazos</h2>
+        <DeadlineList deadlines={deadlines.data} />
+        <AddDeadline clientId={id} />
       </section>
       <section className="card">
         <h2>Documentos</h2>

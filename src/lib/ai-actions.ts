@@ -59,9 +59,3 @@ export async function confirmAnalysis(id: string, form: FormData) {
   revalidatePath("/", "layout");
   redirect(doc.matter_id ? `/expedientes/${doc.matter_id}` : "/");
 }
-
-export async function completeDeadline(id: string) {
-  const supabase = await createClient();
-  await supabase.from("deadlines").update({ done: true }).eq("id", id);
-  revalidatePath("/");
-}

@@ -20,6 +20,6 @@ export type Analysis = {
   client: { tax_id: string; email: string; phone: string; address: string };
 };
 export type Deadline = {
-  id: string; client_id: string; matter_id: string | null; title: string; due_on: string;
+  id: string; client_id: string; matter_id: string | null; title: string; due_on: string; done: boolean;
   clients?: { name: string } | null;
 };

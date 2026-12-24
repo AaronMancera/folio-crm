@@ -9,7 +9,7 @@ Clientes, expedientes y documentos en un solo sitio.
 - Documentos (hasta 20 MB) guardados en su cliente o expediente; abrir y borrar.
 - Buscador global, sin distinguir tildes ni mayúsculas.
 - Lectura de PDF con IA: resumen, fechas y datos del cliente. No se guarda nada en plazos ni en la ficha sin que el abogado lo marque.
-- Panel de próximos plazos.
+- Plazos: a mano o desde un documento, en cada expediente y cliente, con aviso de vencidos.
 
 ## IA en la aplicación
 Groq (modelo gpt-oss-120b, plan gratuito). El texto del PDF se extrae en el servidor.

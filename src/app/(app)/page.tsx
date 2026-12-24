@@ -33,7 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         </div>
       </div>
       <SearchBox q={q} placeholder="Nombre, NIF, teléfono, referencia, autos o documento" />
-      {!q && <section className="card"><h2>Próximos plazos</h2><DeadlineList deadlines={p.data ?? []} /></section>}
+      {!q && <section className="card"><h2>Próximos plazos</h2><DeadlineList deadlines={p.data ?? []} empty="No hay plazos pendientes. Añádelos desde un expediente o analiza un documento." /></section>}
       <section className="card"><h2>{q ? "Clientes" : "Últimos clientes"}</h2><ClientList clients={c.data} /></section>
       <section className="card"><h2>{q ? "Expedientes" : "Últimos expedientes"}</h2><MatterList matters={m.data} /></section>
       <section className="card"><h2>{q ? "Documentos" : "Últimos documentos"}</h2><DocumentList documents={d.data} /></section>

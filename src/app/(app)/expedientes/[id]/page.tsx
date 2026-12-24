@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddDeadline } from "@/components/deadline-forms";
+import { DeadlineList } from "@/components/deadlines";
 import { DocumentList, Upload } from "@/components/documents";
 import { AREAS, STATUSES, formatDate } from "@/lib/labels";
 import { createClient } from "@/lib/supabase";
@@ -13,6 +15,8 @@ export default async function MatterPage({ params }: { params: Promise<{ id: str
   const matter = data as Matter & { clients: { name: string } };
   const documents = await supabase.from("documents").select("*").eq("matter_id", id).order("created_at", { ascending: false });
   if (documents.error) throw new Error(documents.error.message);
+  const deadlines = await supabase.from("deadlines").select("*").eq("matter_id", id).order("done").order("due_on");
+  if (deadlines.error) throw new Error(deadlines.error.message);
   return (
     <>
       <div className="title">
@@ -28,6 +32,11 @@ export default async function MatterPage({ params }: { params: Promise<{ id: str
         <div><dt>N.º de autos</dt><dd>{matter.case_number ?? "—"}</dd></div>
         {matter.description && <div className="full"><dt>Descripción</dt><dd>{matter.description}</dd></div>}
       </dl>
+      <section className="card">
+        <h2>Plazos</h2>
+        <DeadlineList deadlines={deadlines.data} />
+        <AddDeadline clientId={matter.client_id} matterId={id} />
+      </section>
       <section className="card">
         <h2>Documentos</h2>
         <Upload clientId={matter.client_id} matterId={id} />
